@@ -14,10 +14,10 @@
 # (dists/stable/main/binary-amd64/Packages, field "SHA256:"). Bumped in
 # lockstep with Version by scripts/bump-version.sh. Verified in %%prep so a
 # changed-out-from-under-us payload fails the build instead of shipping.
-%global deb_sha256 ee0369ee509df6869a6181ea3cf25d0815a8fb802899ab5951b262e468f5b011
+%global deb_sha256 fc80a4bbbdc1ad98290f1969619321b54faf19d309dbd1ec4996f17d528f464c
 
 Name:           claude-desktop
-Version:        19.28495.1
+Version:        19.39161.1
 # OBS supplies the real release (lp160.N.M); 0 is the openSUSE convention.
 Release:        0
 Summary:        Desktop application for Claude (Chat, Cowork, Code)
@@ -138,6 +138,9 @@ chmod 0755 %{buildroot}/usr/lib/claude-desktop/chrome-sandbox
 /usr/share/icons/hicolor
 
 %changelog
+* Fri Dec 18 2026 jeroen <jeroen@hierynomus.com> - 19.39161.1-0
+- Update to upstream 19.39161.1
+
 * Wed Dec 16 2026 jeroen <jeroen@hierynomus.com> - 19.28495.1-0
 - Update to upstream 19.28495.1
 

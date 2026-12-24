@@ -16,6 +16,12 @@
 # changed-out-from-under-us payload fails the build instead of shipping.
 %global deb_sha256 6e21df9869669ed53585bf2c6d16e8b8d8f07a5eb26d259f2bd3b2490fe887b0
 
+# The app bundles private copies of Chromium's libraries in its own
+# directory. Do not advertise them as system-wide Provides, and do not
+# require them from the system, where the bundled copies satisfy them.
+%global __provides_exclude_from ^/usr/lib/claude-desktop/.*$
+%global __requires_exclude ^(libffmpeg\\.so|libEGL\\.so|libGLESv2\\.so|libvk_swiftshader\\.so|libvulkan\\.so).*$
+
 Name:           claude-desktop
 Version:        19.56994.1
 # OBS supplies the real release (lp160.N.M); 0 is the openSUSE convention.
